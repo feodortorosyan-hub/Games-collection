@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINESWEEPER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Welcome Screen Overlay -->
+  <div id="welcome-screen" class="overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-card welcome-card">
+      <div class="welcome-badge">💣 CLASSIC REIMAGINED</div>
+      <h1 id="welcome-title" class="game-title">MINESWEEPER</h1>
+      <p class="welcome-subtitle">
+        Clear the minefield using logic and speed. First click is always safe!
+      </p>
+      <div class="welcome-controls-hint">
+        <span><kbd>Click</kbd> / <kbd>Enter</kbd> Reveal</span>
+        <span><kbd>Right-Click</kbd> / <kbd>F</kbd> Flag</span>
+        <span><kbd>Arrows</kbd> Navigate</span>
+      </div>
+      <button id="play-btn" class="btn btn-primary btn-lg">▶ Play Game</button>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Restarting Active Game -->
+  <div id="confirm-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card confirm-card">
+      <h2 id="confirm-title">Restart Game?</h2>
+      <p>Your current game is still in progress. Are you sure you want to start a new board?</p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="confirm-restart" class="btn btn-danger">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboard-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title">
+    <div class="modal-card leaderboard-card">
+      <div class="modal-header">
+        <h2 id="leaderboard-title">🏆 Best Times</h2>
+        <button id="close-leaderboard" class="icon-btn" aria-label="Close leaderboard">✕</button>
+      </div>
+      <div class="leaderboard-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="easy" role="tab" aria-selected="true">Easy</button>
+        <button class="tab-btn" data-tab="medium" role="tab" aria-selected="false">Medium</button>
+        <button class="tab-btn" data-tab="hard" role="tab" aria-selected="false">Hard</button>
+      </div>
+      <ol id="leaderboard-list" class="leaderboard-list"></ol>
+      <div class="modal-actions">
+        <button id="clear-leaderboard" class="btn btn-secondary btn-sm">Clear Scores</button>
+        <button id="close-leaderboard-footer" class="btn btn-primary btn-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <h1 class="game-title sm">MINESWEEPER</h1>
+        <span id="difficulty-badge" class="difficulty-badge">Easy • 9×9</span>
+      </div>
+
+      <div class="header-actions">
+        <a href="../index.html" class="icon-btn" title="Game Hub" aria-label="Back to Game Hub" style="text-decoration:none;">🏠</a>
+        <button id="leaderboard-btn" class="icon-btn" title="Leaderboard" aria-label="Open Leaderboard">
+          🏆
+        </button>
+        <button id="sound-toggle" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound" aria-pressed="true">
+          🔊
+        </button>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Light or Dark Theme">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Difficulty Selector -->
+    <nav class="difficulty-bar" aria-label="Difficulty levels">
+      <button class="diff-btn active" data-difficulty="easy">Easy (9×9)</button>
+      <button class="diff-btn" data-difficulty="medium">Medium (16×16)</button>
+      <button class="diff-btn" data-difficulty="hard">Hard (30×16)</button>
+    </nav>
+
+    <!-- Game Status HUD -->
+    <section class="hud" aria-label="Game Information">
+      <div class="hud-stat" aria-live="polite">
+        <span class="hud-label">MINES</span>
+        <span id="mine-counter" class="hud-value mono">010</span>
+      </div>
+
+      <div class="hud-center">
+        <button id="restart-btn" class="restart-btn" title="Restart Game" aria-label="Restart Game">
+          <span id="restart-emoji">🙂</span>
+        </button>
+        <span id="status-text" class="status-text" aria-live="polite">Ready</span>
+      </div>
+
+      <div class="hud-stat" aria-live="polite">
+        <span class="hud-label">TIME</span>
+        <span id="timer" class="hud-value mono">000</span>
+      </div>
+    </section>
+
+    <!-- Mobile Mode Toggle (Helpful for touchscreens) -->
+    <div class="mobile-controls">
+      <button id="mode-toggle" class="mode-btn" aria-pressed="false">
+        <span id="mode-icon">⛏️</span>
+        <span id="mode-label">Mode: Reveal</span>
+      </button>
+    </div>
+
+    <!-- Game Board -->
+    <main class="board-wrapper">
+      <div id="board" class="board" role="grid" aria-label="Minesweeper board"></div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Left-click to reveal • Right-click (or toggle Flag mode) to flag • Arrow keys + Enter / F supported</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

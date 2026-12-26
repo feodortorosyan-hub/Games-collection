@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Match — Card Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a href="../index.html" class="back-btn">← Hub</a>
+      <h1>🃏 MEMORY MATCH</h1>
+      <button id="restart-btn" class="btn">↻ Restart</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><span>MOVES</span><strong id="moves">0</strong></div>
+      <div class="stat"><span>PAIRS</span><strong id="pairs">0 / 8</strong></div>
+      <div class="stat"><span>TIME</span><strong id="timer">000s</strong></div>
+    </section>
+
+    <main id="grid" class="grid" aria-label="Memory cards grid"></main>
+    <p id="status" class="status">Flip two cards to find a matching pair!</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

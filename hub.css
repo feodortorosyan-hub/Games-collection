@@ -1,0 +1,104 @@
+:root {
+  --bg: radial-gradient(circle at 15% 20%, #2e1065 0%, #09090b 48%, #000000 100%);
+  --surface: rgba(18, 18, 28, 0.82);
+  --border: rgba(236, 72, 153, 0.28);
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --neon-pink: #ec4899;
+  --neon-cyan: #22d3ee;
+  --neon-gold: #facc15;
+  --accent: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #22d3ee 100%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+}
+.hub-container { max-width: 1020px; width: 100%; text-align: center; }
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--neon-cyan);
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+  margin-bottom: 14px;
+}
+.hub-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(236, 72, 153, 0.35));
+}
+.hub-subtitle {
+  color: var(--muted);
+  margin: 12px 0 40px;
+  font-size: 1.05rem;
+}
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.game-card {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.game-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 32px rgba(34, 211, 238, 0.28), 0 0 18px rgba(236, 72, 153, 0.2);
+}
+.card-icon {
+  font-size: 3.2rem;
+  filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.3));
+}
+.game-card h2 {
+  margin: 4px 0 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+}
+.game-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.play-pill {
+  margin-top: 14px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 18px rgba(236, 72, 153, 0.4);
+}
